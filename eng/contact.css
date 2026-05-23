@@ -1,0 +1,412 @@
+/* --- GLOBAL STYLES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f2f2f2; /* Soft light-gray background */
+    color: #000;
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.content-wrapper {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 1.2s ease-out forwards;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* --- NAVBAR --- */
+.navbar {
+    border-top: 1px solid #000;
+    border-bottom: 1px solid #000;
+    padding: 15px 0;
+    margin-top: 20px;
+}
+
+.nav-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.2rem;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #000;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: #000;
+    transition: width 0.3s ease;
+}
+
+.nav-menu a:hover::after, .nav-menu a.active::after {
+    width: 100%;
+}
+
+.search-container {
+    border: 1px solid #000;
+    border-radius: 20px;
+    padding: 5px 15px;
+    display: flex;
+    align-items: center;
+    width: 180px;
+}
+
+.search-container input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+}
+
+/* --- HERO SECTION --- */
+.hero-section {
+    display: flex;
+    align-items: center;
+    padding: 80px 0;
+    gap: 50px;
+}
+
+.hero-left, .hero-right {
+    flex: 1;
+}
+
+.label {
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.main-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    line-height: 1.1;
+}
+
+.thin-line {
+    width: 60px;
+    height: 1px;
+    background: #000;
+    margin: 25px 0;
+}
+
+.hero-para {
+    max-width: 400px;
+    font-size: 0.9rem;
+    font-weight: 300;
+}
+
+.image-wrapper {
+    position: relative;
+    text-align: right;
+}
+
+.arch-frame {
+    display: inline-block;
+    border: 1px solid #000;
+    border-radius: 200px 200px 0 0;
+    padding: 12px;
+    overflow: hidden;
+}
+
+.arch-frame img {
+    width: 320px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 190px 190px 0 0;
+    filter: grayscale(0%);
+    transition: transform 0.6s ease;
+}
+
+.arch-frame:hover img {
+    transform: scale(1.08);
+}
+
+.decorative-star {
+    position: absolute;
+    font-size: 0.8rem;
+    animation: float 4s ease-in-out infinite;
+}
+
+.d-top { top: 15%; left: 15%; }
+.d-bottom { bottom: 10%; right: -15px; animation-delay: 2s; }
+
+/* --- CONTACT CARDS --- */
+.contact-cards {
+    display: flex;
+    gap: 20px;
+    padding-bottom: 80px;
+    flex-wrap: wrap;
+}
+
+.card {
+    flex: 1;
+    min-width: 240px;
+    border: 1px solid #000;
+    padding: 30px;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    opacity: 0.6;
+}
+
+.card p, .card a {
+    font-size: 0.9rem;
+    color: #000;
+    text-decoration: none;
+    font-weight: 400;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+
+/* --- CONTACT FORM --- */
+.form-container {
+    border-top: 1px solid #000;
+    padding: 80px 0;
+}
+
+.form-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    margin-bottom: 40px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    gap: 20px;
+}
+
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    background: transparent;
+    border: 1px solid #000;
+    padding: 15px 20px;
+    border-radius: 5px;
+    font-family: 'Montserrat', sans-serif;
+    outline: none;
+    transition: border 0.3s ease;
+}
+
+.contact-form input:focus, .contact-form textarea:focus {
+    border-color: #888;
+}
+
+.send-btn {
+    align-self: flex-start;
+    background: transparent;
+    border: 1px solid #000;
+    padding: 15px 40px;
+    border-radius: 40px;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.send-btn:hover {
+    background: #000;
+    color: #fff;
+    transform: scale(1.05);
+}
+
+/* --- SOCIALS --- */
+.social-section {
+    padding: 40px 0;
+    border-top: 1px solid #000;
+    text-align: center;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.social-btn {
+    text-decoration: none;
+    color: #000;
+    border: 1px solid #000;
+    padding: 10px 25px;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.social-btn:hover {
+    background: #000;
+    color: #fff;
+}
+
+/* --- QUOTE --- */
+.quote-section {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.quote {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.4rem;
+    opacity: 0.8;
+}
+
+/* --- FOOTER --- */
+.footer {
+    border-top: 1px solid #000;
+    padding: 30px 0;
+    text-align: center;
+}
+
+.footer p {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    opacity: 0.6;
+}
+
+/* --- CONTACT PAGE RESPONSIVE --- */
+
+@media (max-width: 800px) {
+    /* Navbar mobil ko'rinishi */
+    .nav-container {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    /* Sizda 'display: none' edi, men uni menyu ko'rinadigan qildim */
+    .nav-menu {
+        display: flex; 
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    /* Hero Section */
+    .hero-section {
+        flex-direction: column-reverse; /* Rasm tepaga, matn pastga */
+        padding: 40px 0;
+        gap: 30px;
+    }
+
+    .main-title {
+        font-size: 3rem;
+    }
+
+    .thin-line {
+        margin: 20px auto;
+    }
+
+    .arch-frame img {
+        width: 260px;
+        height: 340px;
+    }
+
+    /* Kontakt kartalari (Email, Tel...) */
+    .contact-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+    }
+
+    /* Forma (Inputlar) */
+    .form-container {
+        padding: 40px 0;
+    }
+
+    .input-group {
+        flex-direction: column; /* Ism va Email ustma-ust tushadi */
+        gap: 20px;
+    }
+
+    .send-btn {
+        width: 100%; /* Tugma telefon ekranida to'liq kenglikda */
+        align-self: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-title {
+        font-size: 2.2rem;
+    }
+
+    .quote {
+        font-size: 1.8rem;
+    }
+
+    .social-links {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .social-btn {
+        width: 100%;
+        max-width: 250px;
+    }
+}

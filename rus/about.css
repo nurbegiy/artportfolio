@@ -1,0 +1,425 @@
+/* --- GENERAL RESET --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f4f4f4; /* Soft light-gray */
+    color: #000;
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 1.2s ease-out forwards;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+    border-top: 1px solid #000;
+    border-bottom: 1px solid #000;
+    padding: 15px 0;
+    margin-top: 20px;
+}
+
+.nav-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.2rem;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #000;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: 0;
+    left: 0;
+    background-color: #000;
+    transition: width 0.3s ease;
+}
+
+.nav-menu a:hover::after {
+    width: 100%;
+}
+
+.search-container {
+    border: 1px solid #000;
+    border-radius: 20px;
+    padding: 5px 15px;
+    display: flex;
+    align-items: center;
+    width: 180px;
+}
+
+.search-container input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+}
+
+/* --- HERO SECTION --- */
+.about-hero {
+    display: flex;
+    width: 90%;
+    max-width: 1200px;
+    margin: 80px auto;
+    align-items: center;
+    gap: 60px;
+}
+
+.hero-left, .hero-right {
+    flex: 1;
+}
+
+/* Arched Image Styles */
+.image-wrapper {
+    position: relative;
+    padding: 20px;
+}
+
+.arch-frame {
+    border: 1px solid #000;
+    border-radius: 200px 200px 0 0; /* Arched shape */
+    padding: 10px;
+    overflow: hidden;
+    transition: transform 0.5s ease;
+}
+
+.arch-frame img {
+    width: 100%;
+    height: auto;
+    border-radius: 190px 190px 0 0;
+    filter: grayscale(0%);
+    display: block;
+    transition: transform 0.8s ease;
+}
+
+.arch-frame:hover img {
+    transform: scale(1.05);
+}
+
+.diamond-dec {
+    position: absolute;
+    font-size: 0.8rem;
+    z-index: 2;
+}
+
+.top-left { top: 50%; left: 0; transform: translateY(-50%); }
+.bottom-right { top: 50%; right: 0; transform: translateY(-50%); }
+
+.vertical-text {
+    position: absolute;
+    writing-mode: vertical-rl;
+    right: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+
+/* Typography on Right */
+.sub-heading {
+    font-size: 0.9rem;
+    letter-spacing: 4px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.main-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    margin-bottom: 20px;
+    line-height: 1;
+}
+
+.description {
+    font-size: 1rem;
+    font-weight: 300;
+    max-width: 450px;
+    margin-bottom: 40px;
+}
+
+/* --- STATS --- */
+.stats-row {
+    display: flex;
+    gap: 20px;
+}
+
+.stat-card {
+    border: 1px solid #000;
+    padding: 15px 25px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+}
+
+.stat-card p {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.small-label {
+    font-size: 0.8rem !important;
+    padding-top: 10px;
+}
+
+/* --- INFO DETAILS --- */
+.info-details {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto 80px auto;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #000;
+    padding-top: 40px;
+}
+
+.info-column h3 {
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.skills-tags {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tag {
+    border: 1px solid #000;
+    padding: 5px 15px;
+    font-size: 0.7rem;
+    border-radius: 20px;
+}
+
+.coming-soon {
+    font-size: 0.7rem;
+    font-style: italic;
+    opacity: 0.5;
+}
+
+/* --- PASSION SECTION --- */
+.passion-section {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto 100px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.passion-content {
+    max-width: 600px;
+}
+
+.passion-content h3 {
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.cta-container {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    background: transparent;
+    border: 1px solid #000;
+    padding: 10px 30px;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.shop-now {
+    border-radius: 30px;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+.arrow-btn {
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+button:hover {
+    background-color: #000;
+    color: #fff;
+    transform: scale(1.05);
+}
+
+/* --- FOOTER QUOTE --- */
+.about-footer {
+    text-align: center;
+    padding: 60px 0;
+    border-top: 1px solid #000;
+}
+
+.quote {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.5rem;
+    opacity: 0.8;
+}
+
+/* --- TO'LIQ RESPONSIVE MOSLASHUV --- */
+
+@media (max-width: 768px) {
+    /* Umumiy tartib */
+    .nav-container, .about-hero, .info-details, .passion-section {
+        width: 95%;
+        padding: 0 10px;
+    }
+
+    /* Navbar */
+    .nav-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-menu {
+        display: flex; /* Menuni butunlay yashirmaslik uchun */
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .search-container {
+        width: 100%;
+        max-width: 250px;
+    }
+
+    /* Hero Section */
+    .about-hero {
+        flex-direction: column;
+        margin: 40px auto;
+        gap: 40px;
+        text-align: center;
+    }
+
+    .main-title {
+        font-size: 3rem; /* Sarlavhani kichraytirdik */
+    }
+
+    .description {
+        margin: 0 auto 30px auto;
+        font-size: 0.9rem;
+    }
+
+    .image-wrapper {
+        width: 80%; /* Rasmni markazda kichikroq ko'rsatish */
+        margin: 0 auto;
+    }
+
+    .vertical-text {
+        display: none; /* Telefonda vertikal yozuv xalaqit beradi */
+    }
+
+    /* Stats (Statistika kartalari) */
+    .stats-row {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .stat-card {
+        flex: 1 1 120px; /* Kartalar yonma-yon sig'masa pastga tushadi */
+        padding: 10px;
+    }
+
+    /* Info Details (Skills) */
+    .info-details {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .skills-tags {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    /* Passion Section */
+    .passion-section {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .cta-container {
+        justify-content: center;
+    }
+
+    /* Footer Quote */
+    .quote {
+        font-size: 1.8rem;
+        padding: 0 15px;
+    }
+}
+
+/* Juda kichik ekranlar uchun (iPhone SE va boshqalar) */
+@media (max-width: 480px) {
+    .main-title {
+        font-size: 2.5rem;
+    }
+    
+    .stat-card {
+        width: 100%; /* Kartalar to'liq kenglikda */
+    }
+
+    .tag {
+        font-size: 0.6rem;
+    }
+}

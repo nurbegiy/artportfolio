@@ -1,0 +1,263 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    text-decoration: none;
+    list-style: none;
+}
+
+body {
+    background-color: #ffffff;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    z-index: 1000;
+}
+
+.navbar {
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    color: #3b82f6;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #333;
+    font-weight: 500;
+}
+
+.header-icons {
+    font-size: 24px;
+    display: flex;
+    gap: 15px;
+}
+
+.section {
+    padding: 80px 0;
+}
+
+.section-title {
+    font-size: 32px;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #3b82f6;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    padding: 150px 0 100px;
+}
+
+.hero-img img {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%; 
+    object-fit: cover;
+    border: 5px solid #3b82f6;
+}
+
+.hero-text h1 {
+    font-size: 48px;
+    color: #3b82f6;
+}
+
+.hero-text h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 25px;
+    background: #3b82f6;
+    color: #fff;
+    border-radius: 5px;
+}
+
+.btn:hover {
+    background: #2563eb;
+}
+
+.skills-list {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.skills-list span {
+    background: #f4f4f4;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.project-card {
+    height: 200px;
+    background: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+/* Contact */
+#contact {
+    text-align: center;
+}
+
+.socials {
+    font-size: 30px;
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #eee;
+}
+/* --- RESPONSIVE DESIGN (MOSLASHUVCHANLIK) --- */
+
+@media (max-width: 1200px) {
+    .main-container {
+        width: 100%; /* Aniq piksellardan voz kechamiz */
+        height: auto;
+        overflow: visible;
+    }
+    
+    body {
+        height: auto;
+        overflow-y: auto; /* Skroll qilishga ruxsat beramiz */
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        margin: 5px 10px;
+        font-size: 12px;
+    }
+
+    .search-container {
+        width: 100%;
+    }
+
+    .hero-section {
+        flex-direction: column; /* Elementlarni ustma-ust joylashtiramiz */
+        padding: 20px;
+        text-align: center;
+    }
+
+    .hero-left, .hero-center, .hero-right {
+        align-items: center;
+        padding-left: 0;
+        margin-top: 20px;
+        width: 100%;
+    }
+
+    .arch-frame {
+        width: 220px; /* Rasmni kichraytiramiz */
+        height: 320px;
+    }
+
+    .title-my {
+        font-size: 60px; /* Matnlarni kichraytiramiz */
+    }
+
+    .title-portfolio {
+        font-size: 50px;
+    }
+
+    .portfolio-wrapper {
+        justify-content: center;
+    }
+
+    .horizontal-line {
+        width: 40px;
+    }
+
+    .description {
+        margin-left: 0;
+        margin-top: 20px;
+    }
+
+    .small-image-box {
+        width: 100%;
+        height: auto;
+        max-width: 300px;
+    }
+
+    .button-group {
+        margin-top: 30px;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    .btn-shop {
+        width: 100%;
+        max-width: 250px;
+    }
+
+    .language-switch {
+        margin-bottom: 20px;
+    }
+}
+
+/* Kichik telefonlar uchun qo'shimcha (iPhone SE va shunga o'xshash) */
+@media (max-width: 480px) {
+    .title-my {
+        font-size: 45px;
+    }
+    .title-portfolio {
+        font-size: 40px;
+    }
+}

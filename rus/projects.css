@@ -1,0 +1,473 @@
+/* --- GLOBAL STYLES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f2f2f2; /* Soft light-gray */
+    color: #000;
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.content-wrapper {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 1s ease-out forwards;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* --- NAVBAR --- */
+.navbar {
+    border-top: 1px solid #000;
+    border-bottom: 1px solid #000;
+    padding: 15px 0;
+    margin-top: 20px;
+}
+
+.nav-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.2rem;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #000;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: #000;
+    transition: width 0.3s ease;
+}
+
+.nav-menu a:hover::after, .nav-menu a.active::after {
+    width: 100%;
+}
+
+.search-container {
+    border: 1px solid #000;
+    border-radius: 20px;
+    padding: 5px 15px;
+    display: flex;
+    align-items: center;
+    width: 180px;
+}
+
+.search-container input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+}
+
+/* --- HERO SECTION --- */
+.hero-section {
+    display: flex;
+    align-items: center;
+    padding: 80px 0;
+    gap: 40px;
+}
+
+.hero-left, .hero-right {
+    flex: 1;
+}
+
+.label {
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.main-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.thin-line {
+    width: 60px;
+    height: 1px;
+    background: #000;
+    margin: 25px 0;
+}
+
+.hero-para {
+    max-width: 380px;
+    font-size: 0.9rem;
+    font-weight: 300;
+}
+
+/* Arched Image Frame */
+.image-wrapper {
+    position: relative;
+    text-align: right;
+}
+
+.arch-frame {
+    display: inline-block;
+    border: 1px solid #000;
+    border-radius: 200px 200px 0 0;
+    padding: 10px;
+    transition: 0.5s;
+}
+
+.arch-frame img {
+    width: 320px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 190px 190px 0 0;
+    filter: grayscale(0%);
+    transition: transform 0.5s ease;
+}
+
+.arch-frame:hover img {
+    transform: scale(1.05);
+}
+
+.decorative-star {
+    position: absolute;
+    font-size: 0.8rem;
+    animation: float 4s ease-in-out infinite;
+}
+
+.d-top { top: 10%; left: 20%; }
+.d-bottom { bottom: 10%; right: -10px; animation-delay: 2s; }
+
+/* --- PROJECTS GRID --- */
+.projects-section {
+    padding-bottom: 80px;
+}
+
+.projects-grid {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.project-card {
+    flex: 1;
+    min-width: 300px;
+    border: 1px solid #000;
+    border-radius: 15px;
+    overflow: hidden;
+    background-color: transparent;
+    transition: transform 0.4s ease, background 0.4s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    background-color: #fff;
+}
+
+.card-img-box {
+    height: 200px;
+    overflow: hidden;
+    border-bottom: 1px solid #000;
+}
+
+.card-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(20%);
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .card-img-box img {
+    transform: scale(1.1);
+}
+
+.card-content {
+    padding: 25px;
+}
+
+.category {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.card-content h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    font-size: 0.8rem;
+    margin-bottom: 15px;
+    font-weight: 300;
+}
+
+.tech-stack {
+    display: block;
+    font-size: 0.7rem;
+    margin-bottom: 20px;
+    opacity: 0.6;
+}
+
+.view-btn {
+    text-decoration: none;
+    color: #000;
+    border: 1px solid #000;
+    padding: 8px 20px;
+    font-size: 0.7rem;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.view-btn:hover {
+    background: #000;
+    color: #fff;
+}
+
+/* --- PROCESS SECTION --- */
+.process-section {
+    padding: 60px 0;
+    border-top: 1px solid #000;
+    text-align: center;
+}
+
+.section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    font-weight: 300;
+}
+
+.process-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.process-item {
+    border: 1px solid #000;
+    padding: 15px 30px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.process-item span {
+    font-weight: 600;
+    margin-right: 10px;
+}
+
+/* --- INFO ROW --- */
+.info-row {
+    display: flex;
+    gap: 40px;
+    padding: 60px 0;
+    border-top: 1px solid #000;
+}
+
+.info-box {
+    flex: 1;
+}
+
+.info-box h3 {
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.info-box ul {
+    list-style: none;
+    font-size: 0.9rem;
+    font-weight: 300;
+}
+
+.info-box li {
+    margin-bottom: 8px;
+}
+
+/* --- CTA SECTION --- */
+.contact-cta {
+    padding: 100px 0;
+    text-align: center;
+    border-top: 1px solid #000;
+}
+
+.contact-cta h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+.cta-button {
+    text-decoration: none;
+    color: #000;
+    border: 1px solid #000;
+    padding: 15px 40px;
+    border-radius: 40px;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.cta-button:hover {
+    background: #000;
+    color: #fff;
+    transform: scale(1.05);
+}
+
+/* --- FOOTER --- */
+.footer {
+    border-top: 1px solid #000;
+    padding: 30px 0;
+    text-align: center;
+}
+
+.footer p {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    opacity: 0.7;
+}
+
+/* --- RESPONSIVE DESIGN (PROYEKTLAR UCHUN) --- */
+
+@media (max-width: 900px) {
+    /* Navbar */
+    .nav-container {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .nav-menu {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* Hero Section */
+    .hero-section {
+        flex-direction: column-reverse;
+        padding: 40px 0;
+        text-align: center;
+    }
+
+    .main-title {
+        font-size: 3rem;
+    }
+
+    .thin-line {
+        margin: 20px auto;
+    }
+
+    .hero-para {
+        margin: 0 auto;
+    }
+
+    .image-wrapper {
+        text-align: center;
+    }
+
+    .arch-frame img {
+        width: 260px;
+        height: 340px;
+    }
+
+    /* Process Section */
+    .process-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .process-item {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Loyihalar setkasi */
+    .projects-grid {
+        justify-content: center;
+    }
+
+    .project-card {
+        min-width: 100%; /* Telefonda kartalar to'liq kenglikda */
+    }
+
+    /* Ma'lumotlar qatori (Info row) */
+    .info-row {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .info-box ul {
+        padding: 0;
+    }
+
+    /* Search bar telefonda markazda */
+    .search-container {
+        width: 100%;
+        max-width: 250px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-title {
+        font-size: 2.5rem;
+    }
+
+    .contact-cta h2 {
+        font-size: 1.8rem;
+    }
+
+    .cta-button {
+        display: block;
+        padding: 15px 20px;
+    }
+}
